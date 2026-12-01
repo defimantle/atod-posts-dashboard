@@ -26,8 +26,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs gap-1.5",
-  md: "h-10 px-4 text-sm gap-2",
+  sm: "min-h-9 px-3 text-xs gap-1.5",
+  md: "min-h-10 px-4 text-sm gap-2",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -54,7 +54,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         aria-busy={isLoading || undefined}
         className={cn(
-          "inline-flex items-center justify-center rounded-lg font-medium transition-colors cursor-pointer",
+          "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-medium transition-colors cursor-pointer",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950",
           "disabled:cursor-not-allowed disabled:opacity-65",
           VARIANT_CLASSES[variant],
@@ -63,8 +63,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         {...props}
       >
-        {isLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        <span>{isLoading && loadingText ? loadingText : children}</span>
+        {isLoading && (
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+        )}
+        {isLoading && loadingText ? <span>{loadingText}</span> : children}
       </button>
     );
   }

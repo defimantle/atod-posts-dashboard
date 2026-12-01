@@ -48,28 +48,30 @@ export function PostsStats({
   return (
     <section
       aria-label="Posts summary"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+      className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4"
     >
-      {stats.map((stat) => {
+      {stats.map((stat, index) => {
         const Icon = stat.icon;
         return (
           <div
             key={stat.label}
-            className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+            className={`flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs sm:px-5 sm:py-4 dark:border-slate-800 dark:bg-slate-900 ${
+              index === 2 ? "col-span-2 sm:col-span-1" : ""
+            }`}
           >
-            <div>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="min-w-0">
+              <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">
                 {stat.label}
               </p>
-              <p className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums dark:text-slate-100">
+              <p className="mt-1 text-xl font-semibold tracking-tight text-slate-900 tabular-nums sm:text-2xl dark:text-slate-100">
                 {stat.value}
               </p>
-              <p className="mt-0.5 text-xs text-slate-500 tabular-nums dark:text-slate-400">
+              <p className="mt-0.5 truncate text-xs text-slate-500 tabular-nums dark:text-slate-400">
                 {stat.helper}
               </p>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-              <Icon className="h-5 w-5" aria-hidden="true" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 sm:h-10 sm:w-10 dark:bg-slate-800 dark:text-slate-300">
+              <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </div>
           </div>
         );

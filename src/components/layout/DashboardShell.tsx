@@ -144,7 +144,7 @@ export function DashboardShell({
   );
 
   return (
-    <div className="flex min-h-screen flex-1 bg-[var(--background)]">
+    <div className="flex min-h-screen w-full flex-1 overflow-x-clip bg-[var(--background)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
@@ -219,12 +219,16 @@ export function DashboardShell({
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
               <ThemeToggle />
               {headerAction}
               {onCreatePostClick && (
-                <Button onClick={onCreatePostClick} size="md">
-                  <Plus className="h-4 w-4" aria-hidden="true" />
+                <Button
+                  onClick={onCreatePostClick}
+                  size="md"
+                  className="px-3 text-xs sm:px-4 sm:text-sm"
+                >
+                  <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Create post</span>
                 </Button>
               )}

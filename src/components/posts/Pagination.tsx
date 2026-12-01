@@ -60,24 +60,33 @@ export function Pagination({
         {totalItems === 1 ? "post" : "posts"}
       </p>
 
-      <nav aria-label="Posts pagination" className="flex items-center gap-1">
+      <nav
+        aria-label="Posts pagination"
+        className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-1"
+      >
         <button
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
           aria-label="Previous page"
           className={cn(
-            "inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors cursor-pointer",
+            "inline-flex min-h-9 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors cursor-pointer",
             "hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
             "dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           )}
         >
-          <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="hidden sm:inline">Prev</span>
+          <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>Prev</span>
         </button>
 
-        <div className="flex items-center gap-1">
+        {/* Compact mobile page indicator */}
+        <span className="text-xs font-medium text-slate-600 tabular-nums sm:hidden dark:text-slate-300">
+          Page {currentPage} of {totalPages}
+        </span>
+
+        {/* Desktop & tablet numbered pages */}
+        <div className="hidden items-center gap-1 sm:flex">
           {visiblePages.map((entry, idx) =>
             entry === "ellipsis" ? (
               <span
@@ -95,7 +104,7 @@ export function Pagination({
                 aria-label={`Page ${entry}`}
                 aria-current={entry === currentPage ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-xs font-medium tabular-nums transition-colors cursor-pointer",
+                  "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-xs font-medium tabular-nums transition-colors cursor-pointer",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
                   entry === currentPage
                     ? "bg-blue-600 text-white shadow-xs"
@@ -114,14 +123,14 @@ export function Pagination({
           disabled={currentPage >= totalPages}
           aria-label="Next page"
           className={cn(
-            "inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors cursor-pointer",
+            "inline-flex min-h-9 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors cursor-pointer",
             "hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
             "dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           )}
         >
-          <span className="hidden sm:inline">Next</span>
-          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Next</span>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </button>
       </nav>
     </div>

@@ -79,10 +79,11 @@ export function PostDetailView({ rawId }: PostDetailViewProps) {
       headerAction={
         <Link
           href="/"
-          className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 shadow-xs transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-xs transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:min-h-10 sm:gap-2 sm:px-3.5 sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to posts</span>
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="sm:hidden">Back</span>
+          <span className="hidden sm:inline">Back to posts</span>
         </Link>
       }
     >
