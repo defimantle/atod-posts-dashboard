@@ -144,7 +144,7 @@ export function DashboardShell({
   );
 
   return (
-    <div className="flex min-h-screen w-full flex-1 overflow-x-clip bg-[var(--background)]">
+    <div className="flex min-h-dvh w-full flex-1 overflow-x-clip bg-[var(--background)] bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,0.05),transparent_55%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.09),transparent_50%)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
@@ -153,8 +153,8 @@ export function DashboardShell({
       </a>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:block dark:border-slate-800 dark:bg-slate-900">
-        <div className="sticky top-0 h-screen">{sidebarContent}</div>
+      <aside className="hidden w-64 shrink-0 border-r border-slate-200/80 bg-white/95 lg:block dark:border-slate-800/80 dark:bg-slate-900/95">
+        <div className="sticky top-0 h-dvh">{sidebarContent}</div>
       </aside>
 
       {/* Mobile Navigation Drawer */}
@@ -166,13 +166,13 @@ export function DashboardShell({
           aria-label="Mobile navigation"
         >
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-slate-950/55 backdrop-blur-[2px]"
             aria-hidden="true"
             onClick={() => setMobileMenuOpen(false)}
           />
           <aside
             id="mobile-sidebar"
-            className="relative z-10 flex h-full w-72 max-w-[80vw] flex-col border-r border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900"
+            className="relative z-10 flex h-dvh w-72 max-w-[82vw] flex-col border-r border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="flex items-center justify-end border-b border-slate-200 px-4 py-3 dark:border-slate-800">
               <button

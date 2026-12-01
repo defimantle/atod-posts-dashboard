@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { PostFormModal } from "@/components/posts/PostFormModal";
 import { PostsStats } from "@/components/posts/PostsStats";
@@ -28,8 +28,10 @@ export function PostsDashboard() {
     [postsQuery.data]
   );
 
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+
   const filteredPosts = useMemo(() => {
-    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
 
     return allPosts.filter((post) => {
       const matchesTitle =
@@ -40,7 +42,7 @@ export function PostsDashboard() {
 
       return matchesTitle && matchesUser;
     });
-  }, [allPosts, searchQuery, selectedUserId]);
+  }, [allPosts, deferredSearchQuery, selectedUserId]);
 
   const totalPages = Math.max(
     1,

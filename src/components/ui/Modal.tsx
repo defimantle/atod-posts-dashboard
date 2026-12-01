@@ -123,11 +123,11 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
       role="presentation"
     >
       <div
-        className="fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-slate-950/60 backdrop-blur-[3px] transition-opacity"
         aria-hidden="true"
         onClick={() => {
           if (!preventClose) {
@@ -145,9 +145,9 @@ export function Modal({
         tabIndex={-1}
         onKeyDown={handleDialogKeyDown}
         className={cn(
-          "relative z-10 w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl",
+          "animate-modal-in relative z-10 w-full rounded-t-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:rounded-2xl sm:p-6",
           "dark:border-slate-800 dark:bg-slate-900",
-          "focus:outline-none max-h-[90vh] overflow-y-auto",
+          "focus:outline-none max-h-[92dvh] overflow-y-auto",
           maxWidthClassName
         )}
       >
