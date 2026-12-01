@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils/cn";
@@ -40,18 +40,38 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const mobileCloseButtonRef = useRef<HTMLButtonElement | null>(null);
+  const wasMobileMenuOpenRef = useRef(false);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (mobileMenuOpen) {
+      wasMobileMenuOpenRef.current = true;
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMobileMenuOpen(false);
-      }
-    };
+      const timer = window.setTimeout(() => {
+        mobileCloseButtonRef.current?.focus();
+      }, 0);
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          setMobileMenuOpen(false);
+        }
+      };
+
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        window.clearTimeout(timer);
+        document.body.style.overflow = originalOverflow;
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+    }
+
+    if (wasMobileMenuOpenRef.current) {
+      wasMobileMenuOpenRef.current = false;
+      mobileMenuButtonRef.current?.focus();
+    }
   }, [mobileMenuOpen]);
 
   const sidebarContent = (
@@ -156,6 +176,7 @@ export function DashboardShell({
           >
             <div className="flex items-center justify-end border-b border-slate-200 px-4 py-3 dark:border-slate-800">
               <button
+                ref={mobileCloseButtonRef}
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
@@ -175,6 +196,7 @@ export function DashboardShell({
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <button
+                ref={mobileMenuButtonRef}
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-expanded={mobileMenuOpen}
