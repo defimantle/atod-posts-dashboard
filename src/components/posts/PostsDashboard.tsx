@@ -23,7 +23,10 @@ export function PostsDashboard() {
   const postsQuery = usePostsQuery();
   const createPostMutation = useCreatePostMutation();
 
-  const allPosts = postsQuery.data ?? [];
+  const allPosts = useMemo(
+    () => postsQuery.data ?? [],
+    [postsQuery.data]
+  );
 
   const filteredPosts = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
